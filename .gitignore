@@ -6,3 +6,4 @@ prisma/migrations/
 *.pack
 
 dev.db
+tsconfig.tsbuildinfo

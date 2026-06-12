@@ -8,7 +8,7 @@ Chat app dengan AI pacar virtual yang punya **5 personality unik** (tsundere, ya
 - **TypeScript** (strict mode)
 - **Tailwind CSS** (dark theme, WhatsApp-inspired UI)
 - **SQLite + Prisma 7** (database lokal)
-- **Anthropic Claude API** (`claude-haiku-4-5`)
+- **Groq API** (default: Llama 4 Scout) + **OpenRouter** (opsional, dicoba duluan kalau di-set)
 
 ## Cara Jalanin Lokal
 
@@ -19,12 +19,15 @@ cd ai-pacar-toxic
 npm install
 ```
 
-### 2. Dapetin API Key Anthropic
+### 2. Dapetin API Key Groq
 
-1. Buka [console.anthropic.com](https://console.anthropic.com/)
-2. Daftar / login
-3. Pergi ke **API Keys** → **Create Key**
-4. Copy key-nya (dimulai dengan `sk-ant-...`)
+1. Buka [console.groq.com/keys](https://console.groq.com/keys)
+2. Daftar / login (free tier cukup)
+3. Klik **Create API Key**
+4. Copy key-nya (dimulai dengan `gsk_...`)
+
+> Opsional: bisa juga pakai [OpenRouter](https://openrouter.ai/) sebagai provider utama.
+> Kalau `OPENROUTER_API_KEY` di-set, dia dicoba duluan dan Groq jadi fallback.
 
 ### 3. Setup Environment
 
@@ -36,7 +39,11 @@ Edit `.env`:
 
 ```env
 DATABASE_URL="file:./dev.db"
-ANTHROPIC_API_KEY="sk-ant-xxxxxxxx"   ← paste API key lo di sini
+GROQ_API_KEY="gsk_xxxxxxxx"           ← paste API key lo di sini
+
+# Opsional — OpenRouter sebagai provider utama:
+# OPENROUTER_API_KEY="sk-or-xxxxxxxx"
+# OPENROUTER_MODEL="deepseek/deepseek-chat:free"
 ```
 
 ### 4. Setup Database
@@ -103,5 +110,5 @@ ai-pacar-toxic/
 ## Catatan Penting
 
 - **Single user**: userId disimpan di `localStorage`. Untuk reset, klik ⚙️ di header chat.
-- **SQLite**: database file ada di `prisma/dev.db`. Hapus file ini untuk reset semua data.
-- **API Cost**: pakai `claude-haiku-4-5` yang paling murah. Estimasi ~$0.001 per pesan.
+- **SQLite**: database file ada di `dev.db` (root project). Hapus file ini untuk reset semua data.
+- **API Cost**: gratis — pakai free tier Groq (default `meta-llama/llama-4-scout-17b-16e-instruct`) atau model `:free` dari OpenRouter. Model bisa diganti via env `GROQ_MODEL` / `OPENROUTER_MODEL`.
